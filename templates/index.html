@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>AI Chatbot Small Jobs</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            background:
+                radial-gradient(circle at top left,#2563eb,#0f172a 40%),
+                radial-gradient(circle at bottom right,#7c3aed,#0f172a 40%);
+            min-height:100vh;
+            font-family: "Segoe UI", sans-serif;
+            overflow:hidden;
+        }
+
+        .chat-wrapper{
+            width:100%;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+        }
+
+        .chat-container{
+            width:100%;
+            max-width:1000px;
+            height:92vh;
+            backdrop-filter: blur(20px);
+            background: rgba(15,23,42,0.75);
+            border:1px solid rgba(255,255,255,0.1);
+            border-radius:30px;
+            overflow:hidden;
+            box-shadow:
+                0 0 40px rgba(0,0,0,0.4),
+                inset 0 0 20px rgba(255,255,255,0.03);
+            display:flex;
+            flex-direction:column;
+        }
+
+        .chat-header{
+            padding:20px 30px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            border-bottom:1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+            gap:15px;
+        }
+
+        .logo-icon{
+            width:55px;
+            height:55px;
+            border-radius:18px;
+            background: linear-gradient(135deg,#2563eb,#7c3aed);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            font-size:22px;
+            box-shadow:0 0 20px rgba(37,99,235,0.5);
+        }
+
+        .logo-text h2{
+            color:white;
+            font-size:24px;
+            margin:0;
+            font-weight:700;
+        }
+
+        .logo-text p{
+            color:#94a3b8;
+            margin:0;
+            font-size:14px;
+        }
+
+        .status{
+            color:#4ade80;
+            font-size:14px;
+        }
+
+        .chat-body{
+            flex:1;
+            overflow-y:auto;
+            padding:30px;
+            scroll-behavior:smooth;
+        }
+
+        .chat-body::-webkit-scrollbar{
+            width:6px;
+        }
+
+        .chat-body::-webkit-scrollbar-thumb{
+            background:#475569;
+            border-radius:10px;
+        }
+
+        .message{
+            display:flex;
+            margin-bottom:25px;
+            animation:fadeIn .3s ease;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(10px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        .user{
+            justify-content:flex-end;
+        }
+
+        .bot{
+            justify-content:flex-start;
+        }
+
+        .message-content{
+            max-width:75%;
+            display:flex;
+            gap:12px;
+            align-items:flex-end;
+        }
+
+        .user .message-content{
+            flex-direction:row-reverse;
+        }
+
+        .avatar{
+            width:42px;
+            height:42px;
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            flex-shrink:0;
+            font-size:18px;
+        }
+
+        .user .avatar{
+            background:linear-gradient(135deg,#2563eb,#3b82f6);
+            color:white;
+        }
+
+        .bot .avatar{
+            background:linear-gradient(135deg,#7c3aed,#a855f7);
+            color:white;
+        }
+
+        .bubble{
+            padding:16px 20px;
+            border-radius:22px;
+            color:white;
+            line-height:1.6;
+            font-size:15px;
+            word-break:break-word;
+        }
+
+        .user .bubble{
+            background:linear-gradient(135deg,#2563eb,#1d4ed8);
+            border-bottom-right-radius:8px;
+            box-shadow:0 5px 20px rgba(37,99,235,0.3);
+        }
+
+        .bot .bubble{
+            background:rgba(255,255,255,0.08);
+            border:1px solid rgba(255,255,255,0.06);
+            border-bottom-left-radius:8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .chat-footer{
+            padding:20px;
+            border-top:1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .input-box{
+            background:rgba(255,255,255,0.06);
+            border-radius:20px;
+            padding:10px;
+            display:flex;
+            align-items:end;
+            gap:10px;
+        }
+
+        textarea{
+            background:transparent !important;
+            border:none !important;
+            color:white !important;
+            resize:none !important;
+            box-shadow:none !important;
+        }
+
+        textarea::placeholder{
+            color:#94a3b8 !important;
+        }
+
+        .send-btn{
+            width:55px;
+            height:55px;
+            border:none;
+            border-radius:18px;
+            background:linear-gradient(135deg,#2563eb,#7c3aed);
+            color:white;
+            font-size:20px;
+            transition:0.3s;
+        }
+
+        .send-btn:hover{
+            transform:scale(1.05);
+            box-shadow:0 0 20px rgba(124,58,237,0.5);
+        }
+
+        .welcome{
+            text-align:center;
+            margin-top:80px;
+            color:white;
+        }
+
+        .welcome i{
+            font-size:70px;
+            margin-bottom:20px;
+            background:linear-gradient(135deg,#2563eb,#7c3aed);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .welcome h1{
+            font-size:42px;
+            font-weight:700;
+        }
+
+        .welcome p{
+            color:#94a3b8;
+            margin-top:10px;
+            font-size:18px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="chat-wrapper">
+
+    <div class="chat-container">
+
+        <!-- HEADER -->
+        <div class="chat-header">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <div class="logo-text">
+                    <h2>AI Chatbot Support Small Jobs</h2>
+                    <p>Hỏi bất kỳ điều gì với Small Jobs</p>
+                </div>
+
+            </div>
+
+            <div class="status">
+                <i class="fa-solid fa-circle"></i>
+                Online
+            </div>
+
+        </div>
+
+        <!-- BODY -->
+        <div class="chat-body">
+
+            {% if messages %}
+
+                {% for msg in messages %}
+
+                    <!-- USER -->
+                    <div class="message user">
+
+                        <div class="message-content">
+
+                            <div class="avatar">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+
+                            <div class="bubble">
+                                {{ msg.question }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BOT -->
+                    <div class="message bot">
+
+                        <div class="message-content">
+
+                            <div class="avatar">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+
+                            <div class="bubble">
+                                {{ msg.answer }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="welcome">
+
+                    <i class="fa-solid fa-file-pdf"></i>
+
+                    <h1>AI Assistant Small Jobs</h1>
+
+                    <p>Hỏi bất kỳ câu hỏi nào</p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="chat-footer">
+
+            <form method="POST">
+
+                <div class="input-box">
+
+                    <textarea
+                        class="form-control"
+                        name="question"
+                        rows="2"
+                        placeholder="Type your question here..."
+                        required
+                    ></textarea>
+
+                    <button class="send-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
